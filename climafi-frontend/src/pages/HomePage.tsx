@@ -1,15 +1,13 @@
 
 import {
   ArrowRight,
-  ArrowUpRight,
   CloudRain,
   ShieldCheck,
   Calculator,
   FileText,
-  Menu,
-  X,
 } from "lucide-react";
-import { useState } from "react";
+import HomeNavbar from "../components/layout/Navbar";
+import HomeFooter from "../components/layout/Footer";
 
 const features = [
   {
@@ -71,97 +69,9 @@ const steps = [
 ];
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
-    <main className="min-h-screen bg-white text-[#111111]">
-      {/* Navbar */}
-      <header className="sticky top-0 z-50 border-b border-[#EEEEEE] bg-white/95 backdrop-blur-sm">
-        <nav className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-5 lg:px-8">
-          <a
-            href="#home"
-            className="flex items-center gap-2.5"
-            onClick={closeMenu}
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FD8602]">
-              <CloudRain size={21} className="text-white" />
-            </div>
-            <span className="text-xl font-bold tracking-tight">
-              ClimaFi
-            </span>
-          </a>
-
-          <div className="hidden items-center gap-9 md:flex">
-            <a
-              href="#features"
-              className="text-sm text-[#666666] transition hover:text-[#FD8602]"
-            >
-              Features
-            </a>
-            <a
-              href="#how-it-works"
-              className="text-sm text-[#666666] transition hover:text-[#FD8602]"
-            >
-              How It Works
-            </a>
-            <a
-              href="#about"
-              className="text-sm text-[#666666] transition hover:text-[#FD8602]"
-            >
-              About
-            </a>
-          </div>
-
-          <div className="hidden md:block">
-            <a
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#111111] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#333333]"
-            >
-              Sign In
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-[#111111] hover:bg-[#F5F5F5] md:hidden"
-          >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
-          </button>
-        </nav>
-
-        {menuOpen && (
-          <div className="border-t border-[#EEEEEE] bg-white px-5 py-5 md:hidden">
-            <div className="mx-auto flex max-w-[1200px] flex-col gap-5">
-              <a href="#features" onClick={closeMenu} className="text-sm">
-                Features
-              </a>
-              <a
-                href="#how-it-works"
-                onClick={closeMenu}
-                className="text-sm"
-              >
-                How It Works
-              </a>
-              <a href="#about" onClick={closeMenu} className="text-sm">
-                About
-              </a>
-              <a
-                href="/login"
-                onClick={closeMenu}
-                className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#111111] px-5 py-3 text-sm font-medium text-white"
-              >
-                Sign In <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
+    <main className="min-h-screen bg-background text-text-primary">
+      <HomeNavbar />
 
       {/* Hero */}
       <section id="home" className="scroll-mt-24">
@@ -309,7 +219,7 @@ export default function HomePage() {
                   className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition hover:-translate-y-1 hover:border-[#F4C18F]"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF3E7] text-[#D66E00]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface-secondary text-brand">
                       <Icon size={21} />
                     </div>
                     <span className="text-sm font-medium text-[#BBBBBB]">
@@ -427,28 +337,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#EEEEEE] bg-white">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <a href="#home" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#FD8602]">
-              <CloudRain size={18} className="text-white" />
-            </div>
-            <span className="font-bold">ClimaFi</span>
-          </a>
-
-          <p className="text-xs text-[#999999]">
-            © 2026 ClimaFi. All rights reserved.
-          </p>
-
-          <a
-            href="mailto:contact@climafi.example"
-            className="text-xs text-[#666666] transition hover:text-[#FD8602]"
-          >
-            Contact Us
-          </a>
-        </div>
-      </footer>
+      <HomeFooter />
     </main>
   );
 }

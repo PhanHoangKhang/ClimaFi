@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import HomeNavbar from "../components/layout/Navbar";
 import HomeFooter from "../components/layout/Footer";
+import landImage from "../assets/tree-image.jpg";
 
 const features = [
   {
@@ -109,6 +110,53 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* About and impact */}
+      <section id="about" className="scroll-mt-24">
+        <div className="border-b border-border">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-10 gap-y-3 px-5 py-6 text-xs font-semibold tracking-wide text-text-muted sm:justify-between lg:px-8">
+            <span>CLIMATE RISK</span>
+            <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
+            <span>ADAPTATION PLANNING</span>
+            <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
+            <span>FINANCIAL INSIGHTS</span>
+            <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
+            <span>BUSINESS RESILIENCE</span>
+          </div>
+        </div>
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-16 md:grid-cols-[1fr_0.9fr] md:gap-16 md:py-20 lg:px-8 lg:py-24">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.16em] text-brand">ABOUT CLIMAFI</p>
+            <h2 className="mt-4 max-w-xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+              Climate insight for stronger business decisions.
+            </h2>
+            <p className="mt-5 max-w-xl leading-8 text-text-secondary">
+              ClimaFi connects business-level climate risk assessments with adaptation planning and financial analysis. It helps SMEs understand their investment needs while giving financial institutions structured information to support financing reviews.
+            </p>
+            <div className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-border pt-6">
+              <div>
+                <p className="text-2xl font-semibold text-brand">01</p>
+                <p className="mt-2 text-xs leading-5 text-text-secondary">Understand climate exposure</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold text-brand">02</p>
+                <p className="mt-2 text-xs leading-5 text-text-secondary">Compare adaptation choices</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold text-brand">03</p>
+                <p className="mt-2 text-xs leading-5 text-text-secondary">Review financial impact</p>
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <img src={landImage} alt="Green landscape representing climate resilience and adaptation" className="h-[300px] w-full rounded-card object-cover sm:h-[380px]" />
+            <div className="absolute -bottom-5 right-5 max-w-[260px] border border-border bg-white p-5 sm:right-8">
+              <p className="text-xs font-semibold tracking-wider text-brand">CLIMAFI APPROACH</p>
+              <p className="mt-2 text-base leading-snug font-semibold">From climate exposure to financing insight.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features */}
       <section
         id="features"
@@ -196,37 +244,6 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About / audience */}
-      <section
-        id="about"
-        className="scroll-mt-24 border-t border-[#EEEEEE] bg-[#FAFAFA]"
-      >
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:grid-cols-2 md:items-center lg:px-8 lg:py-24">
-          <div>
-            <p className="text-sm font-semibold tracking-wide text-[#FD8602]">
-              ABOUT CLIMAFI
-            </p>
-            <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-              Connecting Climate Risk with Financial Decisions.
-            </h2>
-          </div>
-
-          <div>
-            <p className="leading-8 text-[#666666]">
-              ClimaFi connects business-level climate risk assessments with
-              adaptation planning and financial analysis. It helps SMEs
-              understand their investment needs while giving financial
-              institutions structured information to support financing
-              reviews.
-            </p>
-            <p className="mt-5 leading-8 text-[#666666]">
-              ClimaFi supports the assessment process. Final financing
-              decisions remain with the financial institution.
-            </p>
           </div>
         </div>
       </section>

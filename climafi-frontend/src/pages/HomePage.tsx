@@ -6,6 +6,7 @@ import {
   Calculator,
   FileText,
 } from "lucide-react";
+import { useEffect } from "react";
 import HomeNavbar from "../components/layout/Navbar";
 import HomeFooter from "../components/layout/Footer";
 import landImage from "../assets/tree-image.jpg";
@@ -123,14 +124,43 @@ function FeatureVisual({ number }: { number: string }) {
 }
 
 export default function HomePage() {
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>("[data-home-reveal]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((item) => {
+        item.dataset.visible = "true";
+      });
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => {
+        item.dataset.visible = "true";
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).dataset.visible = "true";
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="min-h-screen bg-background text-text-primary">
+    <main className="home-background relative isolate min-h-screen bg-background text-text-primary">
       <HomeNavbar />
 
       {/* Hero */}
       <section id="home" className="scroll-mt-24 border-b border-border">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-20 lg:px-8 lg:py-24">
-          <div className="max-w-xl py-4">
+          <div data-home-reveal className="home-reveal max-w-xl py-4">
             <p className="text-sm font-semibold tracking-[0.16em] text-brand">CLIMATE RESILIENCE FOR BUSINESS</p>
             <h1 className="mt-6 text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[60px]">
               Make climate risk part of your <span className="text-brand">next business decision.</span>
@@ -148,7 +178,7 @@ export default function HomePage() {
             </div>
             <p className="mt-7 text-xs leading-6 text-text-muted">For businesses and financial institutions planning for a changing climate.</p>
           </div>
-          <div className="relative">
+          <div data-home-reveal className="home-reveal home-reveal-delay-2 relative">
             <img
               src="https://images.unsplash.com/photo-1754060760429-df81eaf6d9e2?auto=format&fit=crop&w=1600&q=85"
               alt="Green terraced fields following the contours of a Vietnamese mountainside"
@@ -165,7 +195,7 @@ export default function HomePage() {
 
       {/* About and impact */}
       <section id="about" className="scroll-mt-24">
-        <div className="border-b border-border">
+        <div data-home-reveal className="home-reveal border-b border-border">
           <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-10 gap-y-3 px-5 py-6 text-xs font-semibold tracking-wide text-text-muted sm:justify-between lg:px-8">
             <span>CLIMATE RISK</span>
             <span className="hidden h-1 w-1 rounded-full bg-brand sm:block" />
@@ -177,7 +207,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-16 md:grid-cols-[1fr_0.9fr] md:gap-16 md:py-20 lg:px-8 lg:py-24">
-          <div>
+          <div data-home-reveal className="home-reveal">
             <p className="text-sm font-semibold tracking-[0.16em] text-brand">ABOUT CLIMAFI</p>
             <h2 className="mt-4 max-w-xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
               Climate insight for stronger business decisions.
@@ -200,7 +230,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div className="relative">
+          <div data-home-reveal className="home-reveal home-reveal-delay-2 relative">
             <img src={landImage} alt="Green landscape representing climate resilience and adaptation" className="h-[300px] w-full rounded-card object-cover sm:h-[380px]" />
             <div className="absolute -bottom-5 right-5 max-w-[260px] border border-border bg-white p-5 sm:right-8">
               <p className="text-xs font-semibold tracking-wider text-brand">CLIMAFI APPROACH</p>
@@ -216,7 +246,7 @@ export default function HomePage() {
         className="scroll-mt-24 border-t border-border bg-surface-secondary"
       >
         <div className="mx-auto max-w-[1200px] px-5 py-20 lg:px-8 lg:py-24">
-          <div className="max-w-[600px]">
+          <div data-home-reveal className="home-reveal max-w-[600px]">
             <p className="text-sm font-semibold tracking-wide text-brand">
               CORE CAPABILITIES
             </p>
@@ -236,7 +266,8 @@ export default function HomePage() {
               return (
                 <article
                   key={feature.number}
-                  className="group rounded-xl border border-border bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-brand sm:p-6"
+                  data-home-reveal
+                  className="home-reveal home-card-reveal group rounded-xl border border-border bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-brand sm:p-6"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-secondary text-brand transition-colors group-hover:bg-brand group-hover:text-white">
@@ -270,7 +301,7 @@ export default function HomePage() {
         className="scroll-mt-24 border-t border-[#EEEEEE]"
       >
         <div className="mx-auto max-w-[1200px] px-5 py-20 lg:px-8 lg:py-24">
-          <div className="max-w-[600px]">
+          <div data-home-reveal className="home-reveal max-w-[600px]">
             <p className="text-sm font-semibold tracking-wide text-[#FD8602]">
               WORKFLOW
             </p>
@@ -282,7 +313,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <div data-home-reveal className="home-reveal mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {steps.map((step, index) => (
               <div key={step.number} className="relative">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF1E2] text-sm font-semibold text-[#C76800]">
@@ -307,7 +338,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="border-t border-[#EEEEEE]">
-        <div className="mx-auto max-w-[1200px] px-5 py-20 lg:px-8">
+        <div data-home-reveal className="home-reveal mx-auto max-w-[1200px] px-5 py-20 lg:px-8">
           <div className="flex flex-col justify-between gap-8 rounded-2xl bg-[#111111] p-8 sm:p-12 md:flex-row md:items-center">
             <div className="max-w-[620px]">
               <h2 className="text-3xl font-semibold tracking-tight text-white">

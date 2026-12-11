@@ -104,6 +104,21 @@ body {
   animation: home-background-drift 70s linear infinite;
 }
 
+.home-background::after {
+  position: fixed;
+  z-index: -1;
+  inset: -22%;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(253, 134, 2, 0.18), transparent 35%),
+    radial-gradient(ellipse at 78% 32%, rgba(255, 243, 229, 0.9), transparent 38%),
+    radial-gradient(ellipse at 58% 82%, rgba(22, 163, 106, 0.09), transparent 34%);
+  content: "";
+  filter: blur(72px);
+  opacity: 0;
+  pointer-events: none;
+  animation: home-glow-fade 16s ease-in-out infinite;
+}
+
 .home-reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -127,8 +142,15 @@ body {
   to { background-position: 112px 84px; }
 }
 
+@keyframes home-glow-fade {
+  0%, 100% { opacity: 0.1; transform: translate3d(0, 0, 0) scale(0.96); }
+  50% { opacity: 0.55; transform: translate3d(1.5rem, -1rem, 0) scale(1.04); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-background::before { animation: none; }
+  .home-background::before,
+  .home-background::after { animation: none; }
+  .home-background::after { opacity: 0.2; transform: none; }
   .home-reveal,
   .home-reveal[data-visible="true"] {
     opacity: 1;

@@ -74,118 +74,37 @@ export default function HomePage() {
       <HomeNavbar />
 
       {/* Hero */}
-      <section id="home" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 py-20 md:grid-cols-2 md:py-28 lg:px-8">
-          <div>
-
-            <h1 className="max-w-[620px] text-4xl leading-[1.15] font-semibold tracking-tight sm:text-5xl lg:text-[58px]">
-              Turn Climate Risks into{" "}
-              <span className="text-[#FD8602]">
-                Better Financial Decisions.
-              </span>
+      <section id="home" className="scroll-mt-24 border-b border-border">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-20 lg:px-8 lg:py-24">
+          <div className="max-w-xl py-4">
+            <p className="text-sm font-semibold tracking-[0.16em] text-brand">CLIMATE RESILIENCE FOR BUSINESS</p>
+            <h1 className="mt-6 text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[60px]">
+              Make climate risk part of your <span className="text-brand">next business decision.</span>
             </h1>
-
-            <p className="mt-7 max-w-[540px] text-base leading-8 text-[#666666]">
-              ClimaFi helps businesses assess flood risks, explore adaptation
-              solutions and understand their financial impact before seeking
-              financing.
+            <p className="mt-6 max-w-lg text-base leading-8 text-text-secondary">
+              Assess flood risks, compare adaptation options and understand the financial impact before seeking financing.
             </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="/dashboard"
-                className="inline-flex items-center gap-3 rounded-lg bg-[#111111] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#333333]"
-              >
-                Get Started
-                <ArrowRight size={17} />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="/dashboard" className="inline-flex items-center gap-3 rounded-lg bg-text-primary px-6 py-3.5 text-sm font-medium text-white transition hover:bg-text-secondary">
+                Get Started <ArrowRight size={17} />
               </a>
-
-              <a
-                href="#features"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#DDDDDD] px-6 py-3.5 text-sm font-medium text-[#222222] transition hover:border-[#FD8602] hover:text-[#C76800]"
-              >
-                Learn More
+              <a href="#features" className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3.5 text-sm font-medium text-text-primary transition hover:border-brand hover:text-brand">
+                Explore ClimaFi
               </a>
             </div>
-
-            <p className="mt-8 text-xs text-[#999999]">
-              Supporting climate adaptation decisions for businesses and
-              financial institutions.
-            </p>
+            <p className="mt-7 text-xs leading-6 text-text-muted">For businesses and financial institutions planning for a changing climate.</p>
           </div>
-
-          {/* Hero visual */}
           <div className="relative">
-            <div className="rounded-2xl border border-[#EAEAEA] bg-[#F8F8F8] p-5 sm:p-7">
-              <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-5">
-                <div>
-                  <p className="text-xs text-[#888888]">
-                    CLIMATE RISK OVERVIEW
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold">
-                    Business Assessment
-                  </h3>
-                </div>
-                <span className="rounded-md bg-[#FDECE8] px-3 py-1.5 text-xs font-medium text-[#C94B35]">
-                  High Risk
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 py-5">
-                <div className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                  <p className="text-xs text-[#888888]">Flood Exposure</p>
-                  <p className="mt-2 text-2xl font-semibold">High</p>
-                  <p className="mt-1 text-xs text-[#C94B35]">
-                    Requires attention
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                  <p className="text-xs text-[#888888]">Risk Score</p>
-                  <p className="mt-2 text-2xl font-semibold">78/100</p>
-                  <p className="mt-1 text-xs text-[#888888]">
-                    Illustrative score
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium">Financial Impact</p>
-                  <span className="text-xs text-[#888888]">
-                    Example scenario
-                  </span>
-                </div>
-
-                <div className="mt-5 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-[#777777]">
-                      Investment Cost
-                    </span>
-                    <span className="text-sm font-semibold">₫500M</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-[#777777]">
-                      Financing Required
-                    </span>
-                    <span className="text-sm font-semibold">₫350M</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-[#777777]">
-                      Expected Annual ROI
-                    </span>
-                    <span className="text-sm font-semibold text-[#D66E00]">
-                      32%
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-4 text-[11px] leading-5 text-[#999999]">
-                Illustrative mock data for demonstration purposes only.
-              </p>
+            <img
+              src="https://images.unsplash.com/photo-1754060760429-df81eaf6d9e2?auto=format&fit=crop&w=1600&q=85"
+              alt="Green terraced fields following the contours of a Vietnamese mountainside"
+              className="h-[360px] w-full rounded-card object-cover sm:h-[460px] lg:h-[540px]"
+            />
+            <div className="absolute bottom-5 left-5 max-w-[300px] rounded-card border border-border bg-white p-5 sm:bottom-8 sm:left-8">
+              <p className="text-xs font-semibold tracking-wider text-brand">BUILDING RESILIENCE</p>
+              <p className="mt-2 text-lg leading-snug font-semibold">Plan for risk. Invest in adaptation.</p>
+              <p className="mt-2 text-sm leading-6 text-text-secondary">Clear insights to help protect the businesses and communities that depend on the land.</p>
             </div>
-
-            <div className="absolute -bottom-4 -left-4 -z-10 h-28 w-28 rounded-2xl bg-[#FFF0DF]" />
           </div>
         </div>
       </section>

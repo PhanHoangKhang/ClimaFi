@@ -69,6 +69,59 @@ const steps = [
   },
 ];
 
+function FeatureVisual({ number }: { number: string }) {
+  if (number === "01") {
+    return (
+      <div aria-hidden="true" className="relative flex h-28 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface-secondary p-4">
+        <div className="grid grid-cols-6 gap-1.5">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((cell) => (
+            <span key={cell} className={`h-4 w-4 rounded-sm ${[2, 3, 8, 9, 14].includes(cell) ? "bg-brand" : [1, 7, 13].includes(cell) ? "bg-brand-light" : "bg-white"}`} />
+          ))}
+        </div>
+        <span className="absolute right-3 top-3 rounded-full border border-border bg-white px-2 py-1 text-[10px] font-medium text-text-secondary">Exposure map</span>
+      </div>
+    );
+  }
+
+  if (number === "02") {
+    return (
+      <div aria-hidden="true" className="flex h-28 flex-col justify-center gap-2 rounded-lg border border-border bg-surface-secondary p-3">
+        {["Flood barrier", "Rainwater storage", "Raised equipment"].map((solution, index) => (
+          <div key={solution} className="flex items-center gap-2 rounded-md border border-border bg-white px-2.5 py-1.5">
+            <span className={`h-2 w-2 rounded-full ${index === 0 ? "bg-brand" : "bg-border"}`} />
+            <span className="flex-1 text-[10px] font-medium text-text-secondary">{solution}</span>
+            <span className="text-[9px] text-text-muted">0{index + 1}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (number === "03") {
+    return (
+      <div aria-hidden="true" className="flex h-28 items-end gap-2 rounded-lg border border-border bg-surface-secondary px-5 pb-4 pt-3">
+        {[38, 58, 47, 76, 63, 92, 72, 100].map((height, index) => (
+          <span key={index} className={`flex-1 rounded-t-sm ${index === 5 ? "bg-brand" : "bg-white"}`} style={{ height: `${height}%` }} />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div aria-hidden="true" className="flex h-28 items-center justify-center rounded-lg border border-border bg-surface-secondary p-3">
+      <div className="w-full max-w-[190px] rounded-md border border-border bg-white p-3">
+        <div className="mb-3 h-1.5 w-16 rounded bg-brand" />
+        {["Risk summary", "Adaptation plan", "Finance review"].map((item, index) => (
+          <div key={item} className="flex items-center gap-2 border-t border-border py-1.5">
+            <span className={`flex h-3 w-3 items-center justify-center rounded-sm border ${index < 2 ? "border-brand bg-brand text-white" : "border-border"}`}>{index < 2 && <span className="text-[8px]">✓</span>}</span>
+            <span className="text-[9px] text-text-secondary">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-background text-text-primary">
@@ -160,17 +213,17 @@ export default function HomePage() {
       {/* Features */}
       <section
         id="features"
-        className="scroll-mt-24 border-t border-[#EEEEEE] bg-[#FAFAFA]"
+        className="scroll-mt-24 border-t border-border bg-surface-secondary"
       >
         <div className="mx-auto max-w-[1200px] px-5 py-20 lg:px-8 lg:py-24">
           <div className="max-w-[600px]">
-            <p className="text-sm font-semibold tracking-wide text-[#FD8602]">
+            <p className="text-sm font-semibold tracking-wide text-brand">
               CORE CAPABILITIES
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
               What ClimaFi Does
             </h2>
-            <p className="mt-4 leading-7 text-[#666666]">
+            <p className="mt-4 leading-7 text-text-secondary">
               A connected workflow that links climate risk assessment with
               financial analysis.
             </p>
@@ -183,21 +236,25 @@ export default function HomePage() {
               return (
                 <article
                   key={feature.number}
-                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition hover:-translate-y-1 hover:border-[#F4C18F]"
+                  className="group rounded-xl border border-border bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-brand sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-surface-secondary text-brand">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-secondary text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                       <Icon size={21} />
                     </div>
-                    <span className="text-sm font-medium text-[#BBBBBB]">
+                    <span className="text-sm font-medium text-text-muted">
                       {feature.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-base font-semibold">
+                  <div className="mt-5">
+                    <FeatureVisual number={feature.number} />
+                  </div>
+
+                  <h3 className="mt-5 text-base font-semibold">
                     {feature.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-[#777777]">
+                  <p className="mt-3 text-sm leading-6 text-text-secondary">
                     {feature.description}
                   </p>
                 </article>

@@ -71,7 +71,7 @@ export default function DashboardSidebar({
             />
 
             <NavLink
-              to="/assessments/new"
+              to="/assessment"
               icon={<ShieldCheck size={19} strokeWidth={1.8} />}
               label="Climate Assessments"
               active={active === "assessments"}

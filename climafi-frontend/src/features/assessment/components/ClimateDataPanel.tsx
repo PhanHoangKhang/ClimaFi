@@ -5,8 +5,10 @@ import { money } from "../assessmentData";
 
 export default function ClimateDataPanel({
   enteredLocation,
+  hazard = "Flood",
 }: {
   enteredLocation: string;
+  hazard?: string;
 }) {
   const sourceLocation = `${selectedSME.location.district}, ${selectedSME.location.city}`;
   const locationMatches =
@@ -25,7 +27,7 @@ export default function ClimateDataPanel({
             CLIMATE DATA REFERENCE
           </p>
           <h2 className="mt-1 text-base font-medium">
-            {mockRisk.hazard.type} exposure
+            {hazard} exposure reference
           </h2>
         </div>
         <span
@@ -33,9 +35,15 @@ export default function ClimateDataPanel({
           style={{ backgroundColor: "var(--color-risk-high-bg)" }}
         >
           <i className="size-1.5 rounded-full bg-current" />
-          {mockRisk.overallRisk} risk
+          Flood reference: {mockRisk.overallRisk}
         </span>
       </div>
+
+      {hazard !== "Flood" && (
+        <p className="mt-3 rounded-md border border-border bg-surface-secondary p-3 text-xs leading-5 text-text-secondary">
+          The available mock climate dataset covers flood exposure only. No {hazard.toLowerCase()} measurements are available for this assessment, so the flood values below are shown as a separate reference and are not used in its score.
+        </p>
+      )}
       <div className="mt-3 flex items-start gap-2 rounded-md border border-border bg-surface-secondary p-3 text-xs leading-5 text-text-secondary">
         <MapPin size={15} className="mt-0.5 shrink-0 text-brand" />
         <span>

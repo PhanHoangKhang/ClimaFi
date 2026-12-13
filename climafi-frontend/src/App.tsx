@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import DashboardPage from "./pages/DashboardPage";
 import AssessmentPage from "./pages/AssessmentPage";
+import AssessmentListPage from "./pages/AssessmentListPage";
+import AssessmentWizard from "./features/assessment/AssessmentWizard";
 import WorkspacePage from "./pages/WorkspacePage";
 import SMEDetailPage from "./pages/SMEDetailPage";
 import AdaptationSolutionsPage from "./features/adaptation-solutions/AdaptationSolutionsPage";
@@ -24,7 +26,11 @@ export default function App() {
           <Route path="/financing-reports" element={<WorkspacePage section="financing" />} />
           <Route path="/project-tracking" element={<WorkspacePage section="tracking" />} />
           <Route path="/monitoring-reports" element={<WorkspacePage section="monitoring" />} />
-          <Route path="/assessments/new" element={<AssessmentPage />} />
+          <Route path="/assessment" element={<AssessmentListPage />} />
+          <Route path="/assessment/new" element={<AssessmentWizard />} />
+          <Route path="/assessment/:id" element={<AssessmentPage />} />
+          <Route path="/assessments/new" element={<AssessmentWizard />} />
+          <Route path="/assessments/:id" element={<AssessmentPage />} />
           <Route path="/assessments/:id" element={<AssessmentPage />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>

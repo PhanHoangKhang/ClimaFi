@@ -20,6 +20,11 @@ export default function AssessmentResult({ item, onDashboard, onNew }: Props) {
     ["Business location", item.location],
     ["Assessed asset", item.asset],
     ["Asset value", money(item.assetValue)],
+    ...(item.keyAssets ? [["Other key assets", item.keyAssets]] : []),
+    ...(item.businessDescription ? [["Business description", item.businessDescription]] : []),
+    ...(item.exposure !== null ? [["Exposure index", `${item.exposure} / 100`]] : []),
+    ...(item.vulnerability !== null ? [["Vulnerability index", `${item.vulnerability} / 100`]] : []),
+    ...(item.status ? [["Review status", item.status]] : []),
     ["Assessment date", formatDate(item.date)],
   ];
 

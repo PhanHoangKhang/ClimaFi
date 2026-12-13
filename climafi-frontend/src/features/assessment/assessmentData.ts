@@ -5,8 +5,11 @@ import { mockSMEs } from "../../data/mockSMEs";
 // Adapt the repository fixtures to the view model used by the assessment flow.
 export type RiskLevel = "Low" | "Moderate" | "High" | "Critical";
 export type Assessment = {
-  id: string; business: string; industry: string; location: string; asset: string;
+  id: string; smeId?: string; business: string; industry: string; location: string; asset: string;
   assetValue: number; hazard: string; exposure: number | null; vulnerability: number | null;
+  status?: "Completed" | "Pending Review";
+  businessDescription?: string;
+  keyAssets?: string;
   factors?: { name: string; level: string; description: string }[];
   climateProfile?: typeof mockRisk;
   score: number; level: RiskLevel; date: string;
@@ -16,6 +19,7 @@ export const initialAssessments: Assessment[] = mockAssessments.map((item) => {
   const asset = sme?.assets[0];
   return {
     id: item.id,
+    smeId: item.smeId,
     business: item.smeName,
     industry: sme?.industry ?? "Not specified",
     location: sme ? `${sme.location.district}, ${sme.location.city}` : "Not specified",
@@ -29,6 +33,7 @@ export const initialAssessments: Assessment[] = mockAssessments.map((item) => {
     score: item.riskScore,
     level: item.riskLevel as RiskLevel,
     date: item.createdAt,
+    status: item.status as Assessment["status"],
   };
 });
 

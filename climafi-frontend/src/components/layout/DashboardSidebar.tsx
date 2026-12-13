@@ -1,35 +1,176 @@
-import { Activity, ArrowRight, ChevronDown, CloudRain, ShieldCheck, TrendingUp } from "lucide-react";
+import {
+  ArrowLeft,
+  BarChart3,
+  Building2,
+  Calculator,
+  ClipboardCheck,
+  FileText,
+  Grid2X2,
+  Leaf,
+  ShieldCheck,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
-type DashboardSidebarProps = { active?: "dashboard" | "assessments" };
+type DashboardSidebarProps = {
+  active?:
+    | "dashboard"
+    | "portfolio"
+    | "assessments"
+    | "solutions"
+    | "simulation"
+    | "financing"
+    | "tracking"
+    | "monitoring";
+};
 
-export default function DashboardSidebar({ active = "dashboard" }: DashboardSidebarProps) {
-  const linkClass = (isActive: boolean) => `flex min-h-10 items-center gap-3 rounded-md px-3 text-sm transition-colors ${isActive ? "bg-brand-soft font-medium text-text-primary" : "text-text-secondary hover:bg-surface-secondary hover:text-text-primary"}`;
+const baseItemClass =
+  "flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium text-text-primary no-underline transition-colors";
 
-  return <aside className="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-surface px-4 md:inset-y-0 md:right-auto md:h-auto md:w-60 md:flex-col md:items-stretch md:px-4 md:py-6">
-    <Link to="/dashboard" className="flex items-center gap-2.5 px-1 text-xl font-semibold tracking-tight text-text-primary no-underline">
-      <span className="grid size-8 place-items-center rounded-md bg-brand text-lg text-text-inverse">c</span><span>clima<span className="text-brand">fi</span></span>
+export default function DashboardSidebar({
+  active = "dashboard",
+}: DashboardSidebarProps) {
+  return (
+    <aside className="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-surface px-4 md:inset-y-0 md:right-auto md:h-screen md:w-60 md:flex-col md:items-stretch md:justify-start md:overflow-y-auto md:rounded-r-xl md:border-r md:border-t-0 md:px-4 md:py-5">
+      <Link
+        to="/dashboard"
+        className="flex shrink-0 items-center gap-2.5 px-0.5 text-xl font-semibold tracking-tight text-text-primary no-underline"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-xl font-semibold text-text-inverse">
+          C
+        </span>
+        <span>climafi</span>
+      </Link>
+
+      <span className="text-xs text-text-secondary md:hidden">
+        Portfolio workspace
+      </span>
+
+      <nav
+        className="hidden w-full flex-1 md:mt-6 md:block"
+        aria-label="Main navigation"
+      >
+        <div className="border-t border-border pt-5">
+          <p className="mb-2 px-3 text-xs font-semibold tracking-wider text-text-secondary">
+            WORKSPACE
+          </p>
+
+          <div className="space-y-1">
+            <NavLink
+              to="/dashboard"
+              icon={<Grid2X2 size={19} strokeWidth={1.8} />}
+              label="Overview"
+              active={active === "dashboard"}
+            />
+
+            <NavLink
+              to="/portfolio"
+              icon={<Building2 size={19} strokeWidth={1.8} />}
+              label="SME Portfolio"
+              active={active === "portfolio"}
+            />
+
+            <NavLink
+              to="/assessments/new"
+              icon={<ShieldCheck size={19} strokeWidth={1.8} />}
+              label="Climate Assessments"
+              active={active === "assessments"}
+            />
+
+            <NavLink
+              to="/solutions"
+              icon={<Leaf size={19} strokeWidth={1.8} />}
+              label="Adaptation Solutions"
+              active={active === "solutions"}
+            />
+
+            <NavLink
+              to="/simulation"
+              icon={<Calculator size={19} strokeWidth={1.8} />}
+              label="Financial Simulation"
+              active={active === "simulation"}
+            />
+
+            <NavLink
+              to="/financing-reports"
+              icon={<FileText size={19} strokeWidth={1.8} />}
+              label="Financing Reports"
+              active={active === "financing"}
+            />
+          </div>
+        </div>
+
+        <div className="mt-5 border-t border-border pt-5">
+          <p className="mb-2 px-3 text-xs font-semibold tracking-wider text-text-secondary">
+            MONITORING
+          </p>
+
+          <div className="space-y-1">
+            <NavLink
+              to="/project-tracking"
+              icon={<ClipboardCheck size={19} strokeWidth={1.8} />}
+              label="Project Tracking"
+              active={active === "tracking"}
+            />
+
+            <NavLink
+              to="/monitoring-reports"
+              icon={<BarChart3 size={19} strokeWidth={1.8} />}
+              label="Monitoring Reports"
+              active={active === "monitoring"}
+            />
+          </div>
+        </div>
+      </nav>
+
+      <div className="hidden w-full md:mt-auto md:block">
+        <div className="mb-5 rounded-xl border border-border bg-surface-secondary p-4">
+          <div className="mb-3 grid size-9 place-items-center rounded-lg bg-brand-light text-brand">
+            <Leaf size={19} />
+          </div>
+
+          <p className="text-sm font-semibold text-text-primary">
+            Climate-ready finance
+          </p>
+
+          <p className="mt-1.5 text-xs leading-5 text-text-secondary">
+            Understand exposure. Make resilient decisions.
+          </p>
+        </div>
+        <div className="border-t border-border pt-3">
+          <Link
+            to="/"
+            className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-text-secondary no-underline transition-colors hover:bg-surface-secondary hover:text-text-primary"
+          >
+            <ArrowLeft size={18} strokeWidth={1.8} />
+            Back to home
+          </Link>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function NavLink({
+  to,
+  icon,
+  label,
+  active = false,
+}: {
+  to: string;
+  icon: React.ReactNode;
+  label: string;
+  active?: boolean;
+}) {
+  return (
+    <Link
+      to={to}
+      aria-current={active ? "page" : undefined}
+      className={`${baseItemClass} ${
+        active ? "bg-brand-light" : "hover:bg-surface-secondary"
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
     </Link>
-    <nav className="hidden md:block">
-      <p className="mb-2 mt-10 px-3 text-[11px] font-medium tracking-[.14em] text-text-muted">WORKSPACE</p>
-      <Link to="/dashboard" className={linkClass(active === "dashboard")}><Activity size={17}/> Overview</Link>
-      <Link to="/assessments/new" className={linkClass(active === "assessments")}><ShieldCheck size={17}/> Climate assessments</Link>
-      <a href="/dashboard#assessment-history" className={linkClass(false)}><TrendingUp size={17}/> Portfolio</a>
-      <a href="/dashboard#assessment-history" className={linkClass(false)}><Activity size={17}/> Reports</a>
-    </nav>
-    <div className="hidden md:mt-auto md:block">
-      <div className="mb-5 rounded-md border border-border bg-surface-secondary p-4">
-        <span className="mb-3 grid size-8 place-items-center rounded-md bg-brand-light text-brand"><CloudRain size={17}/></span>
-        <b className="text-xs font-medium text-text-primary">Climate-ready finance</b>
-        <p className="mb-3 mt-1.5 text-xs leading-5 text-text-secondary">Understand exposure. Make resilient decisions.</p>
-        <a href="/dashboard#assessment-history" className="inline-flex items-center gap-1 text-xs font-medium text-brand-hover no-underline">Explore insights <ArrowRight size={13}/></a>
-      </div>
-      <div className="flex items-center gap-2.5 border-t border-border pt-4">
-        <div className="grid size-8 place-items-center rounded-full bg-brand-light text-xs font-medium text-brand-hover">NT</div>
-        <div className="min-w-0 flex-1"><b className="block text-xs font-medium text-text-primary">Nguyen Tran</b><small className="text-[11px] text-text-muted">Portfolio manager</small></div>
-        <ChevronDown size={15} className="text-text-muted"/>
-      </div>
-    </div>
-    <span className="text-xs text-text-secondary md:hidden">Portfolio workspace</span>
-  </aside>;
+  );
 }

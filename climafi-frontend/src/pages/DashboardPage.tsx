@@ -2,17 +2,16 @@ import {
   Activity,
   ArrowDownRight,
   ArrowRight,
-  Bell,
   ChevronDown,
   CloudRain,
   Plus,
-  Search,
   ShieldAlert,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import DashboardSidebar from "../components/layout/DashboardSidebar";
+import DashboardTopbar from "../components/layout/DashboardTopbar";
 import { mockSMEs } from "../data/mockSMEs";
 import { useAssessments } from "../features/assessment/AssessmentContext";
 import { money } from "../features/assessment/assessmentData";
@@ -47,34 +46,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-surface-secondary text-text-primary">
       <DashboardSidebar />
       <main className="min-w-0 pt-14 md:ml-60 md:pt-0">
-        <header className="sticky top-14 z-10 flex h-14 items-center justify-between border-b border-border bg-surface px-4 md:top-0 md:px-8">
-          <div className="flex items-center gap-2 text-xs text-text-secondary">
-            <span>Workspace</span>
-            <span className="text-text-muted">/</span>
-            <span className="text-text-primary">Overview</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              aria-label="Search"
-              className="grid size-8 place-items-center rounded-md text-text-secondary hover:bg-surface-secondary"
-            >
-              <Search size={17} />
-            </button>
-            <button
-              aria-label="Notifications"
-              className="grid size-8 place-items-center rounded-md text-text-secondary hover:bg-surface-secondary"
-            >
-              <Bell size={17} />
-            </button>
-            <div className="hidden items-center gap-2 text-xs text-text-secondary sm:flex">
-              <span className="grid size-7 place-items-center rounded-full bg-brand-light font-medium text-brand-hover">
-                NT
-              </span>
-              Nguyen Tran
-              <ChevronDown size={14} />
-            </div>
-          </div>
-        </header>
+        <DashboardTopbar />
         <div className="mx-auto max-w-[1400px] space-y-5 p-4 sm:p-6 lg:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -83,7 +55,7 @@ export default function DashboardPage() {
                 {mockSMEs[0]?.location.city.toUpperCase()}
               </p>
               <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">
-                Good morning, Nguyen
+                Good morning!
               </h1>
               <p className="mt-1.5 text-sm text-text-secondary">
                 Here’s your climate risk overview for this portfolio.

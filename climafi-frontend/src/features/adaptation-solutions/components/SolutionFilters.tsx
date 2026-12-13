@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
-import type { SolutionFiltersState } from "../solutionFilters";
+import type { ClimateHazard } from "../../../data/mockSolutions";
+import type { SolutionFiltersState, SolutionSort } from "../solutionFilters";
 type Props = {
   filters: SolutionFiltersState;
   categories: string[];

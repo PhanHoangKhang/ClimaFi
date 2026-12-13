@@ -8,6 +8,7 @@ export type Assessment = {
   id: string; business: string; industry: string; location: string; asset: string;
   assetValue: number; hazard: string; exposure: number | null; vulnerability: number | null;
   factors?: { name: string; level: string; description: string }[];
+  climateProfile?: typeof mockRisk;
   score: number; level: RiskLevel; date: string;
 };
 export const initialAssessments: Assessment[] = mockAssessments.map((item) => {
@@ -24,6 +25,7 @@ export const initialAssessments: Assessment[] = mockAssessments.map((item) => {
     exposure: null,
     vulnerability: null,
     factors: mockRisk.factors,
+    climateProfile: mockRisk,
     score: item.riskScore,
     level: item.riskLevel as RiskLevel,
     date: item.createdAt,

@@ -8,6 +8,8 @@ import AssessmentWizard from "./features/assessment/AssessmentWizard";
 import WorkspacePage from "./pages/WorkspacePage";
 import SMEDetailPage from "./pages/SMEDetailPage";
 import AdaptationSolutionsPage from "./features/adaptation-solutions/AdaptationSolutionsPage";
+import FinancingReportsPage from "./features/financing-reports/FinancingReportsPage";
+import FinancingReportDetailPage from "./features/financing-reports/FinancingReportDetailPage";
 import { AssessmentProvider } from "./features/assessment/AssessmentContext";
 
 const FinancialSimulationPage = lazy(() => import("./features/financial-simulation/FinancialSimulationPage"));
@@ -23,7 +25,8 @@ export default function App() {
           <Route path="/portfolio/:id" element={<SMEDetailPage />} />
           <Route path="/solutions" element={<AdaptationSolutionsPage />} />
           <Route path="/simulation" element={<Suspense fallback={<div className="p-6 text-sm text-text-secondary">Loading simulation…</div>}><FinancialSimulationPage /></Suspense>} />
-          <Route path="/financing-reports" element={<WorkspacePage section="financing" />} />
+          <Route path="/financing-reports" element={<FinancingReportsPage />} />
+          <Route path="/financing-reports/:id" element={<FinancingReportDetailPage />} />
           <Route path="/project-tracking" element={<WorkspacePage section="tracking" />} />
           <Route path="/monitoring-reports" element={<WorkspacePage section="monitoring" />} />
           <Route path="/assessment" element={<AssessmentListPage />} />

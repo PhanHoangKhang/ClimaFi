@@ -8,7 +8,7 @@ export const mockRisk = {
     type: "Flood",
     exposureLevel: "High",
     estimatedFloodDepth: 0.6,
-    estimatedDuration: "6–12 hours",
+    estimatedDuration: "6-12 hours",
     frequency: "Recurring seasonal exposure",
   },
 
@@ -26,7 +26,7 @@ export const mockRisk = {
   estimatedImpact: {
     potentialAnnualLoss: 180000000,
     potentialAssetDamage: 350000000,
-    operationalDisruption: "3–5 days",
+    operationalDisruption: "3-5 days",
   },
 
   factors: [

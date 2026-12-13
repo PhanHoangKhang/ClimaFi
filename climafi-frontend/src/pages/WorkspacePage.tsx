@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import {
   Activity,
-  ArrowDownRight,
   Building2,
   CheckCircle2,
   CloudRain,
@@ -17,10 +16,6 @@ import {
 import { Link } from "react-router-dom";
 import DashboardSidebar from "../components/layout/DashboardSidebar";
 import { mockAssessments } from "../data/mockAssessments";
-import {
-  calculateFinancialMetrics,
-  mockFinancials,
-} from "../data/mockFinancials";
 import { mockRisk } from "../data/mockRisk";
 import { mockSMEs } from "../data/mockSMEs";
 import { mockSolutions } from "../data/mockSolutions";
@@ -29,7 +24,6 @@ import { money } from "../features/assessment/assessmentData";
 export type WorkspaceSection =
   | "portfolio"
   | "solutions"
-  | "simulation"
   | "financing"
   | "tracking"
   | "monitoring";
@@ -40,7 +34,6 @@ const sectionInfo: Record<
     group:
       | "portfolio"
       | "solutions"
-      | "simulation"
       | "financing"
       | "tracking"
       | "monitoring";
@@ -57,11 +50,6 @@ const sectionInfo: Record<
     title: "Adaptation Solutions",
     group: "solutions",
     summary: "Review adaptation options from the project solution library.",
-  },
-  simulation: {
-    title: "Financial Simulation",
-    group: "simulation",
-    summary: "Review the sample investment and financial projections.",
   },
   financing: {
     title: "Financing Reports",
@@ -116,7 +104,6 @@ export default function WorkspacePage({
           </div>
           {section === "portfolio" && <PortfolioView />}
           {section === "solutions" && <SolutionsView />}
-          {section === "simulation" && <SimulationView />}
           {section === "financing" && <FinancingView />}
           {section === "tracking" && <TrackingView />}
           {section === "monitoring" && <MonitoringView />}
@@ -411,123 +398,6 @@ function SolutionsView() {
           </article>
         ))}
       </div>
-    </>
-  );
-}
-
-function SimulationView() {
-  const metrics = calculateFinancialMetrics();
-  const maxFlow = Math.max(
-    ...mockFinancials.projection.map((point) => Math.abs(point.cashFlow)),
-  );
-  return (
-    <>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi
-          title="Investment cost"
-          value={money(mockFinancials.investment.totalCost)}
-          note="Adaptation solution"
-          icon={<Wallet size={18} />}
-        />
-        <Kpi
-          title="Financing required"
-          value={money(mockFinancials.investment.financingRequired)}
-          note="After own capital contribution"
-          icon={<ArrowDownRight size={18} />}
-        />
-        <Kpi
-          title="Return on investment"
-          value={`${metrics.roi.toFixed(1)}%`}
-          note={`Payback ${metrics.paybackPeriod.toFixed(2)} years`}
-          icon={<TrendingUp size={18} />}
-        />
-        <Kpi
-          title="DSCR after adaptation"
-          value={`${metrics.dscrAfter.toFixed(2)}×`}
-          note={`Before adaptation: ${metrics.dscrBefore.toFixed(2)}×`}
-          icon={<Activity size={18} />}
-        />
-      </div>
-      <div className="grid gap-4 xl:grid-cols-2">
-        <section className="rounded-md border border-border bg-surface p-5">
-          <h2 className="text-base font-medium">Investment structure</h2>
-          <p className="mt-1 text-xs text-text-secondary">
-            Mock financial assumptions for SME-001.
-          </p>
-          <dl className="mt-4 divide-y divide-border">
-            {[
-              ["Total investment", money(mockFinancials.investment.totalCost)],
-              ["Own capital", money(mockFinancials.investment.ownCapital)],
-              [
-                "Financing required",
-                money(mockFinancials.investment.financingRequired),
-              ],
-              ["Annual net benefit", money(metrics.annualNetBenefit)],
-              ["Annual debt service", money(metrics.annualDebtService)],
-            ].map(([label, value]) => (
-              <div
-                key={label}
-                className="flex justify-between gap-3 py-3 text-sm"
-              >
-                <dt className="text-text-secondary">{label}</dt>
-                <dd className="font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section className="rounded-md border border-border bg-surface p-5">
-          <h2 className="text-base font-medium">Cash flow projection</h2>
-          <p className="mt-1 text-xs text-text-secondary">
-            Year-by-year cash flow in the financial fixture.
-          </p>
-          <div className="mt-5 space-y-4">
-            {mockFinancials.projection.map((point) => (
-              <div
-                key={point.year}
-                className="grid grid-cols-[48px_1fr_110px] items-center gap-3 text-xs"
-              >
-                <span className="text-text-secondary">Year {point.year}</span>
-                <div className="h-2 rounded-full bg-surface-secondary">
-                  <div
-                    className={`h-full rounded-full ${point.cashFlow < 0 ? "bg-risk-high" : "bg-risk-low"}`}
-                    style={{
-                      width: `${Math.max(4, (Math.abs(point.cashFlow) / maxFlow) * 100)}%`,
-                    }}
-                  />
-                </div>
-                <b className="text-right font-medium">
-                  {money(point.cashFlow)}
-                </b>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 border-t border-border pt-3 text-[11px] leading-5 text-text-muted">
-            Illustrative projection values only; financial assumptions are
-            defined in mockFinancials.ts.
-          </p>
-        </section>
-      </div>
-      <section className="rounded-md border border-border bg-surface p-5">
-        <h2 className="text-base font-medium">Key assumptions</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <MiniFact
-            label="Avoided annual loss"
-            value={money(mockFinancials.assumptions.annualAvoidedLoss)}
-          />
-          <MiniFact
-            label="Annual maintenance"
-            value={money(mockFinancials.assumptions.annualMaintenanceCost)}
-          />
-          <MiniFact
-            label="Loan interest"
-            value={`${(mockFinancials.assumptions.loanInterestRate * 100).toFixed(1)}%`}
-          />
-          <MiniFact
-            label="Loan term"
-            value={`${mockFinancials.assumptions.loanTermYears} years`}
-          />
-        </div>
-      </section>
     </>
   );
 }

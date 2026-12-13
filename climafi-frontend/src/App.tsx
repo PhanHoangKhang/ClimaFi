@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import DashboardPage from "./pages/DashboardPage";
@@ -5,6 +6,8 @@ import AssessmentPage from "./pages/AssessmentPage";
 import WorkspacePage from "./pages/WorkspacePage";
 import SMEDetailPage from "./pages/SMEDetailPage";
 import { AssessmentProvider } from "./features/assessment/AssessmentContext";
+
+const FinancialSimulationPage = lazy(() => import("./features/financial-simulation/FinancialSimulationPage"));
 
 export default function App() {
   return (
@@ -16,7 +19,7 @@ export default function App() {
           <Route path="/portfolio" element={<WorkspacePage section="portfolio" />} />
           <Route path="/portfolio/:id" element={<SMEDetailPage />} />
           <Route path="/solutions" element={<WorkspacePage section="solutions" />} />
-          <Route path="/simulation" element={<WorkspacePage section="simulation" />} />
+          <Route path="/simulation" element={<Suspense fallback={<div className="p-6 text-sm text-text-secondary">Loading simulation…</div>}><FinancialSimulationPage /></Suspense>} />
           <Route path="/financing-reports" element={<WorkspacePage section="financing" />} />
           <Route path="/project-tracking" element={<WorkspacePage section="tracking" />} />
           <Route path="/monitoring-reports" element={<WorkspacePage section="monitoring" />} />

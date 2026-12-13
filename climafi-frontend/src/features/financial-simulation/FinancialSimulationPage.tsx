@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import DashboardSidebar from "../../components/layout/DashboardSidebar";
 import { mockAssessments } from "../../data/mockAssessments";
 import { mockFinancials } from "../../data/mockFinancials";
@@ -13,15 +13,22 @@ import ScenarioComparison from "./components/ScenarioComparison";
 
 const assessment = mockAssessments.find(item=>item.smeId===mockFinancials.smeId);
 const selectedSolution = mockSolutions.find(item=>item.id===assessment?.selectedSolutionId) ?? mockSolutions[0];
-const DEFAULT_INPUTS: SimulationInputs = {
-  smeId: mockFinancials.smeId,
-  solutionId: selectedSolution.id,
-  investmentCost: mockFinancials.investment.totalCost,
-  loanAmount: mockFinancials.investment.financingRequired,
-  annualInterestRate: mockFinancials.assumptions.loanInterestRate,
-  loanTermYears: mockFinancials.assumptions.loanTermYears,
-  annualAvoidedLosses: mockFinancials.assumptions.annualAvoidedLoss,
-};
+function getInitialInputs(solutionId?:string|null): SimulationInputs {
+  const sme=mockSMEs.find(item=>item.id===mockFinancials.smeId)??selectedSME;
+  const compatible=mockSolutions.filter(solution=>solution.suitableFor.includes(sme.industry));
+  const solution=compatible.find(item=>item.id===solutionId)??compatible.find(item=>item.id===selectedSolution.id)??compatible[0]??selectedSolution;
+  const isDefault=solution.id===selectedSolution.id;
+  const financingShare=mockFinancials.investment.financingRequired/mockFinancials.investment.totalCost;
+  return {
+    smeId:sme.id,
+    solutionId:solution.id,
+    investmentCost:isDefault?mockFinancials.investment.totalCost:solution.estimatedCost,
+    loanAmount:isDefault?mockFinancials.investment.financingRequired:Math.round(solution.estimatedCost*financingShare),
+    annualInterestRate:mockFinancials.assumptions.loanInterestRate,
+    loanTermYears:mockFinancials.assumptions.loanTermYears,
+    annualAvoidedLosses:isDefault?mockFinancials.assumptions.annualAvoidedLoss:solution.expectedLossReduction,
+  };
+}
 
 function getScenarios(inputs: SimulationInputs): Scenario[] {
   const sme = mockSMEs.find(item=>item.id===inputs.smeId) ?? selectedSME;
@@ -32,8 +39,10 @@ function getScenarios(inputs: SimulationInputs): Scenario[] {
 }
 
 export default function FinancialSimulationPage() {
-  const [inputs, setInputs] = useState<SimulationInputs>(DEFAULT_INPUTS);
-  const [scenarios, setScenarios] = useState<Scenario[]>(()=>getScenarios(DEFAULT_INPUTS));
+  const [searchParams] = useSearchParams();
+  const [initialInputs] = useState(()=>getInitialInputs(searchParams.get("solutionId")));
+  const [inputs, setInputs] = useState<SimulationInputs>(initialInputs);
+  const [scenarios, setScenarios] = useState<Scenario[]>(()=>getScenarios(initialInputs));
   const [selectedScenarioId, setSelectedScenarioId] = useState("setup");
   const [errors, setErrors] = useState<ReturnType<typeof validateSimulationInputs>>({});
   const [isDirty, setIsDirty] = useState(false);
@@ -68,8 +77,8 @@ export default function FinancialSimulationPage() {
   }
 
   function resetSimulation() {
-    setInputs(DEFAULT_INPUTS);
-    setScenarios(getScenarios(DEFAULT_INPUTS));
+    setInputs(initialInputs);
+    setScenarios(getScenarios(initialInputs));
     setSelectedScenarioId("setup");
     setErrors({});
     setIsDirty(false);

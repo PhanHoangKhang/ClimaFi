@@ -3,6 +3,7 @@ import HomePage from "./pages/HomePage";
 import DashboardPage from "./pages/DashboardPage";
 import AssessmentPage from "./pages/AssessmentPage";
 import WorkspacePage from "./pages/WorkspacePage";
+import SMEDetailPage from "./pages/SMEDetailPage";
 import { AssessmentProvider } from "./features/assessment/AssessmentContext";
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/portfolio" element={<WorkspacePage section="portfolio" />} />
+          <Route path="/portfolio/:id" element={<SMEDetailPage />} />
           <Route path="/solutions" element={<WorkspacePage section="solutions" />} />
           <Route path="/simulation" element={<WorkspacePage section="simulation" />} />
           <Route path="/financing-reports" element={<WorkspacePage section="financing" />} />

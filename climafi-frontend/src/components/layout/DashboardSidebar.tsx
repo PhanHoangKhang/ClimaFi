@@ -8,6 +8,7 @@ import {
   Grid2X2,
   Leaf,
   ShieldCheck,
+  CloudRain
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -35,9 +36,7 @@ export default function DashboardSidebar({
         to="/dashboard"
         className="flex shrink-0 items-center gap-2.5 px-0.5 text-xl font-semibold tracking-tight text-text-primary no-underline"
       >
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-xl font-semibold text-text-inverse">
-          C
-        </span>
+         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand"><CloudRain size={21} className="text-white" /></span>
         <span>climafi</span>
       </Link>
 

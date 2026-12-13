@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, CloudRain, Menu, X } from "lucide-react";
+import { ArrowRight, CloudRain, Menu, X } from "lucide-react";
 
 const links = [
   ["#features", "Features"],
@@ -36,10 +36,10 @@ export default function HomeNavbar() {
           ))}
         </div>
         <a
-          href="/login"
-          className="hidden items-center gap-2 rounded-lg bg-text-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-text-secondary md:inline-flex"
+          href="/dashboard"
+          className="inline-flex items-center gap-3 rounded-lg bg-text-primary px-6 py-2.5 text-sm font-medium text-white transition hover:bg-text-secondary"
         >
-          Sign In <ArrowUpRight size={16} />
+          Get Started <ArrowRight size={17} />
         </a>
         <button
           type="button"
@@ -60,11 +60,10 @@ export default function HomeNavbar() {
               </a>
             ))}
             <a
-              href="/login"
-              onClick={closeMenu}
-              className="inline-flex w-fit items-center gap-2 rounded-lg bg-text-primary px-5 py-3 text-sm font-medium text-white"
+              href="/dashboard"
+              className="inline-flex items-center gap-3 rounded-lg bg-text-primary px-6 py-3.5 text-sm font-medium text-white transition hover:bg-text-secondary"
             >
-              Sign In <ArrowUpRight size={16} />
+              Get Started <ArrowRight size={17} />
             </a>
           </div>
         </div>
